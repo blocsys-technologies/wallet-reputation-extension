@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #000000;
+  color: #f6f7f8;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.light, html.light body {
+  background: #000000;
+  color: #f6f7f8;
+}
+
+/* Popup light mode: white surface + #3a59d5 accents. */
+.theme-light-mode {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.theme-light-mode .card {
+  background: #ffffff !important;
+  border-color: rgba(58, 89, 213, 0.28) !important;
+  box-shadow: 0 8px 24px rgba(58, 89, 213, 0.1) !important;
+}
+
+.theme-light-mode .btn-primary {
+  background: #3a59d5 !important;
+  color: #ffffff !important;
+}
+
+.theme-light-mode .btn-ghost {
+  background: #f5f8ff !important;
+  border-color: rgba(58, 89, 213, 0.35) !important;
+  color: #1f2937 !important;
+}
+
+.theme-light-mode [class*="bg-charcoal-950"] {
+  background: #ffffff !important;
+}
+
+.theme-light-mode [class*="bg-white/5"] {
+  background: #f5f8ff !important;
+}
+
+.theme-light-mode [class*="border-white/10"] {
+  border-color: rgba(58, 89, 213, 0.2) !important;
+}
+
+.theme-light-mode [class*="text-white"] {
+  color: #1f2937 !important;
+}
+
+.theme-light-mode [class*="text-emerald"] {
+  color: #3a59d5 !important;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .glass-strong {
+    @apply bg-black/85 backdrop-blur-xl border border-[#3a59d5]/30;
+  }
+  .card {
+    @apply rounded-2xl glass-strong shadow-glass;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 select-none;
+  }
+  .btn-primary {
+    @apply btn bg-emerald text-white hover:brightness-110 active:scale-[0.98] shadow-glow-emerald;
+  }
+  .btn-ghost {
+    @apply btn bg-white/5 border border-[#3a59d5]/30 text-white/90 hover:bg-white/90 hover:text-[#1f2937];
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:brightness-110 active:scale-[0.98] shadow-glow-danger;
+  }
+  .pill-safe {
+    @apply inline-flex items-center gap-1 rounded-full bg-emerald/20 text-emerald border border-emerald/40 px-2 py-0.5 text-xs font-semibold;
+  }
+  .pill-caution {
+    @apply inline-flex items-center gap-1 rounded-full bg-amber/15 text-amber border border-amber/30 px-2 py-0.5 text-xs font-semibold;
+  }
+  .pill-risk {
+    @apply inline-flex items-center gap-1 rounded-full bg-danger/20 text-danger border border-danger/40 px-2 py-0.5 text-xs font-semibold;
+  }
+  .pill-unknown {
+    @apply inline-flex items-center gap-1 rounded-full bg-white/10 text-white/70 border border-white/20 px-2 py-0.5 text-xs font-semibold;
+  }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }

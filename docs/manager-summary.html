@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wallet Address Reputation Badge — Manager Summary</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    color: #0e1116;
+    line-height: 1.45;
+    font-size: 12.5px;
+    background: #fff;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    color: #1f2a37;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 14px;
+    margin: 18px 0 8px;
+    color: #ffffff;
+    background: #3a59d5;
+    padding: 6px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+  p { margin: 0 0 8px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+  .pill.safe { background: #ecfdf5; color: #047857; }
+  .pill.caution { background: #fff7ed; color: #b45309; }
+  .pill.risk { background: #fef2f2; color: #b91c1c; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fafafa;
+  }
+  .card .label { font-size: 11px; color: #6b7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  ul { margin: 0 0 8px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  th { background: #f3f4f6; color: #374151; font-weight: 600; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; }
+  .footer {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .header-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .logo {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: #3a59d5; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-bar">
+  <div class="logo">W</div>
+  <div>
+    <h1>Wallet Address Reputation Badge</h1>
+    <div class="tagline">Caller ID for Crypto Wallets — Developed by <strong>Blocsys</strong></div>
+  </div>
+</div>
+
+<h2>What this extension does</h2>
+<p>
+  A Chrome extension that automatically detects wallet addresses across multiple chains
+  (Ethereum, Polygon, Base, Solana, and more) on any webpage and shows a real-time trust badge:
+</p>
+<p>
+  <span class="pill safe">SAFE</span>
+  <span class="pill caution">CAUTION</span>
+  <span class="pill risk">HIGH RISK</span>
+</p>
+<p>
+  Helps users avoid sending funds to scam, sanctioned, or malicious wallets — before they sign a transaction.
+</p>
+
+<h2>Why it matters</h2>
+<ul>
+  <li>Crypto transactions are <strong>irreversible</strong>.</li>
+  <li>Users frequently copy wallet addresses from untrusted sources.</li>
+  <li>This extension adds a <strong>real-time trust signal</strong> directly on the webpage, before users sign anything.</li>
+</ul>
+
+<h2>How it works (3 steps)</h2>
+<ol>
+  <li><strong>Detect</strong> wallet addresses on the page (regex + DOM scan).</li>
+  <li><strong>Check</strong> the address against multiple free public data sources.</li>
+  <li><strong>Display</strong> the verdict (Safe / Caution / High Risk) with reasoning.</li>
+</ol>
+
+<h2>APIs / Data sources used</h2>
+<table>
+  <thead>
+    <tr><th>Source</th><th>Purpose</th><th>Free?</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Public RPC providers (multi-EVM)<br/><code>publicnode.com</code> · <code>llamarpc.com</code> · <code>ankr.com</code></td>
+      <td>On-chain checks for EVM wallets (contract / wallet / activity)</td>
+      <td>Yes — no key</td>
+    </tr>
+    <tr>
+      <td>Public sanctions / blocklist datasets<br/><code>github.com/0xB10C/ofac-sanctioned-digital-currency-addresses</code></td>
+      <td>Detect sanctioned / known malicious addresses</td>
+      <td>Yes — public</td>
+    </tr>
+    <tr>
+      <td>GoPlus Security API<br/><code>api.gopluslabs.io</code></td>
+      <td>Multi-chain risk intelligence (phishing / scam / risk enrichment)</td>
+      <td>Yes — no key</td>
+    </tr>
+    <tr>
+      <td>Name resolution + chain explorers<br/><code>api.ensideas.com</code> + ecosystem-specific providers</td>
+      <td>Resolve human-readable names and validate destination addresses by chain</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Verdict logic</h2>
+<table>
+  <thead>
+    <tr><th>Condition</th><th>Verdict</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Address appears in sanctions / malicious-address datasets</td><td><span class="pill risk">HIGH RISK</span></td></tr>
+    <tr><td>Security providers report phishing / scam / blacklist flags</td><td><span class="pill risk">HIGH RISK</span></td></tr>
+    <tr><td>Wallet has healthy chain activity and no major flags</td><td><span class="pill safe">SAFE</span></td></tr>
+    <tr><td>New or low-history wallet with limited context</td><td><span class="pill caution">CAUTION</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Tech stack</h2>
+<div class="grid">
+  <div class="card">
+    <div class="label">Frontend</div>
+    React + TypeScript · Vite · Tailwind CSS · Framer Motion · Zustand
+  </div>
+  <div class="card">
+    <div class="label">Browser</div>
+    Chrome Manifest V3 (Service Worker + Content Script)
+  </div>
+  <div class="card">
+    <div class="label">Architecture</div>
+    Frontend-only — no backend, no database, no user tracking
+  </div>
+  <div class="card">
+    <div class="label">Performance</div>
+    Local cache (24h) for fast lookups & reduced API usage
+  </div>
+</div>
+
+<h2>Status</h2>
+<ul>
+  <li>Working in Chrome (Manifest V3).</li>
+  <li>Real-time verdicts on any webpage.</li>
+  <li>Public sanctions and risk datasets integrated (auto-updated where available).</li>
+  <li>Free APIs, no keys required.</li>
+  <li>Privacy-safe — fully frontend, no tracking.</li>
+</ul>
+
+<div class="footer">
+  <div>Blocsys · https://blocsys.com</div>
+  <div>Wallet Address Reputation Badge — Manager Summary</div>
+</div>
+
+</body>
+</html>

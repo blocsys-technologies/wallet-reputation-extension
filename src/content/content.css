@@ -1,0 +1,257 @@
+/* ------------------------------------------------------------------ *
+ * Wallet Address Reputation Badge — content-script styles.
+ * Kept fully self-contained (no Tailwind) so we never collide with
+ * the host page's stylesheet. All selectors are namespaced under .warb-*.
+ * ------------------------------------------------------------------ */
+
+.warb-host {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  vertical-align: baseline;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+}
+
+.warb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  user-select: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 120ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  vertical-align: baseline;
+  text-decoration: none !important;
+  color: #fff;
+  white-space: nowrap;
+}
+.warb-badge:hover { transform: translateY(-1px); }
+
+.warb-badge--sm { font-size: 9px; padding: 2px 6px; }
+.warb-badge--md { font-size: 10px; padding: 3px 7px; }
+.warb-badge--lg { font-size: 11px; padding: 4px 9px; }
+
+.warb-badge--safe {
+  background: rgba(58, 89, 213, 0.2);
+  border-color: rgba(58, 89, 213, 0.6);
+  color: #8aa0ff;
+  box-shadow: 0 0 14px rgba(58, 89, 213, 0.35);
+}
+.warb-badge--caution {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fbbf24;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+}
+.warb-badge--risk {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #f87171;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+  animation: warbPulse 1.6s ease-in-out infinite;
+}
+.warb-badge--unknown {
+  background: rgba(148, 163, 184, 0.18);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #cbd5e1;
+}
+.warb-badge--loading {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+  opacity: 0.85;
+}
+
+@keyframes warbPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+.warb-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  background: currentColor;
+}
+
+/* Tooltip ----------------------------------------------------------- */
+
+.warb-tooltip {
+  position: fixed;
+  z-index: 2147483646;
+  min-width: 220px;
+  max-width: 320px;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.97);
+  border: 1px solid rgba(58, 89, 213, 0.35);
+  border-radius: 12px;
+  color: #f6f7f8;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.warb-tooltip[data-visible='true'] { opacity: 1; transform: translateY(0); }
+.warb-tooltip__title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.warb-tooltip__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(246, 247, 248, 0.65);
+  margin-top: 2px;
+}
+.warb-tooltip__row strong { color: rgba(246, 247, 248, 0.95); font-weight: 600; }
+.warb-tooltip__reason {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(246, 247, 248, 0.85);
+}
+.warb-tooltip__flags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.warb-tooltip__flag {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.warb-tooltip__footer {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 10px;
+  color: rgba(246, 247, 248, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 6px;
+}
+.warb-tooltip__footer a { color: #8aa0ff; text-decoration: none; }
+
+/* Floating side panel ---------------------------------------------- */
+
+.warb-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2147483645;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.warb-panel-overlay[data-open='true'] { opacity: 1; }
+
+.warb-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 380px;
+  max-width: 100vw;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-left: 1px solid rgba(58, 89, 213, 0.35);
+  color: #f6f7f8;
+  z-index: 2147483646;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  transform: translateX(100%);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+  padding: 20px 18px 24px;
+  box-sizing: border-box;
+}
+.warb-panel[data-open='true'] { transform: translateX(0); }
+
+.warb-panel h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; letter-spacing: -0.01em; }
+.warb-panel__card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(58, 89, 213, 0.28);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.warb-panel__label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(246, 247, 248, 0.55); margin-bottom: 4px; }
+.warb-panel__address { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 12px; color: rgba(246, 247, 248, 0.92); }
+.warb-panel__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+.warb-panel__close:hover { background: rgba(255, 255, 255, 0.12); }
+
+.warb-panel__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.warb-panel__bar-fill { height: 100%; border-radius: 999px; transition: width 240ms ease; }
+.warb-panel__bar-fill--safe { background: #10b981; }
+.warb-panel__bar-fill--caution { background: #f59e0b; }
+.warb-panel__bar-fill--risk { background: #ef4444; }
+
+.warb-panel__flag {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.warb-panel__flag:first-child { border-top: none; }
+.warb-panel__flag-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: 0 0 8px; }
+.warb-panel__flag-label { font-weight: 600; font-size: 12px; color: rgba(246, 247, 248, 0.92); }
+.warb-panel__flag-desc { font-size: 11px; color: rgba(246, 247, 248, 0.6); margin-top: 2px; }
+
+.warb-panel__footer {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(246, 247, 248, 0.45);
+}
+.warb-panel__footer a { color: #8aa0ff; text-decoration: none; }
+.warb-panel__btn-row { display: flex; gap: 8px; margin-top: 6px; }
+.warb-panel__btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(246, 247, 248, 0.95);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+}
+.warb-panel__btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .warb-badge, .warb-panel, .warb-tooltip, .warb-panel-overlay { transition: none !important; animation: none !important; }
+}

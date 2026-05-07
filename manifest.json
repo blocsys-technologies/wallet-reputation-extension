@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Wallet Address Reputation Badge",
+  "short_name": "Wallet Reputation",
+  "version": "1.0.0",
+  "description": "Caller ID for Crypto Wallets — instant inline trust badges that flag scams, phishing & honeypots in real time. Developed by Blocsys.",
+  "homepage_url": "https://blocsys.com/wallet-address-reputation-badge",
+  "icons": {
+    "16": "src/assets/icons/extension-logo.png",
+    "32": "src/assets/icons/extension-logo.png",
+    "48": "src/assets/icons/extension-logo.png",
+    "128": "src/assets/icons/extension-logo.png"
+  },
+  "action": {
+    "default_title": "Wallet Address Reputation Badge",
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "src/assets/icons/extension-logo.png",
+      "32": "src/assets/icons/extension-logo.png",
+      "48": "src/assets/icons/extension-logo.png",
+      "128": "src/assets/icons/extension-logo.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "options_page": "src/options/index.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.ts"],
+      "css": ["src/content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "notifications",
+    "contextMenus"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.gopluslabs.io https://api.ensideas.com https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://rpc.ankr.com https://polygon-rpc.com https://polygon-bor-rpc.publicnode.com https://mainnet.base.org https://base-rpc.publicnode.com https://arb1.arbitrum.io https://arbitrum-one-rpc.publicnode.com https://mainnet.optimism.io https://optimism-rpc.publicnode.com https://bsc-dataseed.binance.org https://bsc-rpc.publicnode.com https://api.avax.network https://avalanche-c-chain-rpc.publicnode.com https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com https://blockstream.info https://mempool.space https://raw.githubusercontent.com"
+  },
+  "minimum_chrome_version": "110"
+}
