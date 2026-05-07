@@ -5,9 +5,9 @@ trust badge (Safe / Caution / High Risk) next to every Ethereum wallet address
 you encounter on the web.
 
 > Developed by **[Blocsys](https://blocsys.com)** — the Web3 security studio.
-> Product page: [blocsys.com/wallet-address-reputation-badge](https://blocsys.com/wallet-address-reputation-badge)
 
-![Wallet Reputation Badge — green safe, amber caution, red high risk](./src/assets/icons/icon-128.png)
+
+![Wallet Reputation Badge extension logo](./src/assets/icons/extension-logo.png)
 
 ---
 
@@ -84,7 +84,7 @@ npm run package        # creates ./wallet-reputation-badge.zip
 
 ```
 src/
-├── assets/icons/        # 16/32/48/128 PNG icons (auto-generated)
+├── assets/icons/        # extension-logo.png + 16/32/48/128 extension icons
 ├── background/          # MV3 service worker (api, storage, notifications, ctx menu)
 ├── components/          # Reusable React UI (popup + options)
 ├── content/             # Content scripts (scanner, badge, panel, CSS)
@@ -135,8 +135,8 @@ Security API over HTTPS. See full policy → [blocsys.com/privacy-policy](https:
 
 ## Support
 
-- Documentation: [blocsys.com/wallet-address-reputation-badge](https://blocsys.com/wallet-address-reputation-badge)
-- Contact: [blocsys.com/contact](https://blocsys.com/contact)
+
+- Contact: [blocsys.com/contact](https://blocsys.com/contact-us)
 - Privacy policy: [blocsys.com/privacy-policy](https://blocsys.com/privacy-policy)
 - Issues / feature requests: please reach out via the contact page.
 
