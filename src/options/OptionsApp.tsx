@@ -43,7 +43,7 @@ function Header() {
     <header className="flex items-center justify-between mb-6">
       <div className="flex items-center gap-3">
         <img
-          src={chrome.runtime.getURL('src/assets/icons/extension-logo.png')}
+          src={chrome.runtime.getURL('src/assets/icons/icon-128.png')}
           alt="Wallet Reputation logo"
           className="h-10 w-10 rounded-xl object-contain bg-white/5 p-1 border border-[#3a59d5]/40"
         />

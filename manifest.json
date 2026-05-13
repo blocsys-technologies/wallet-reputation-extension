@@ -4,21 +4,21 @@
   "short_name": "Wallet Reputation",
   "version": "1.0.0",
   "description": "Caller ID for Crypto Wallets — instant inline trust badges that flag scams, phishing & honeypots in real time. Developed by Blocsys.",
-  "homepage_url": "https://blocsys.com/wallet-address-reputation-badge",
+  "homepage_url": "https://blocsys.com",
   "icons": {
-    "16": "src/assets/icons/extension-logo.png",
-    "32": "src/assets/icons/extension-logo.png",
-    "48": "src/assets/icons/extension-logo.png",
-    "128": "src/assets/icons/extension-logo.png"
+    "16": "src/assets/icons/icon-16.png",
+    "32": "src/assets/icons/icon-32.png",
+    "48": "src/assets/icons/icon-48.png",
+    "128": "src/assets/icons/icon-128.png"
   },
   "action": {
     "default_title": "Wallet Address Reputation Badge",
     "default_popup": "src/popup/index.html",
     "default_icon": {
-      "16": "src/assets/icons/extension-logo.png",
-      "32": "src/assets/icons/extension-logo.png",
-      "48": "src/assets/icons/extension-logo.png",
-      "128": "src/assets/icons/extension-logo.png"
+      "16": "src/assets/icons/icon-16.png",
+      "32": "src/assets/icons/icon-32.png",
+      "48": "src/assets/icons/icon-48.png",
+      "128": "src/assets/icons/icon-128.png"
     }
   },
   "background": {
@@ -37,8 +37,6 @@
   ],
   "permissions": [
     "storage",
-    "activeTab",
-    "scripting",
     "notifications",
     "contextMenus"
   ],

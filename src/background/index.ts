@@ -95,7 +95,7 @@ async function notifyHighRisk(report: ReputationReport): Promise<void> {
       type: 'basic',
       title: 'Warning: High-risk wallet detected',
       message: `${report.ens ?? report.address}\n${report.reason}`,
-      iconUrl: chrome.runtime.getURL('src/assets/icons/extension-logo.png'),
+      iconUrl: chrome.runtime.getURL('src/assets/icons/icon-128.png'),
       priority: 2,
       contextMessage: BRAND.developer,
     });
